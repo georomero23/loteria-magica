@@ -22,7 +22,7 @@ export const BALANCE = {
   maxPoderes: 5,
 
   // Meta de puntos de cada ronda (índice 0 = ronda 1)
-  metas: [60, 120, 200, 320, 480, 700, 1000, 1400] as readonly number[],
+  metas: [60, 140, 270, 480, 820, 1400, 2300, 3700] as readonly number[],
 
   // Economía
   pesosIniciales: 4,
