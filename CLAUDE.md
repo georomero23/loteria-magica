@@ -38,6 +38,20 @@ Cartas de poder de ejemplo:
 | La Estrella | La llena puntúa ×2. |
 | El Diablito | ×3 al multiplicador y un canto menos por ronda. |
 
+### 2.1 Detalle de las reglas en el prototipo
+
+1. Un cambio pone en la celda una carta al azar que no está en la tabla. Si esa carta ya salió en la baraja actual, la celda se marca sola.
+2. Una carta que forma parte de dos patrones cantados suma su valor una sola vez. Sus etiquetas también cuentan una sola vez.
+3. El centro también cuenta como cuadrito.
+4. La ronda se gana en el canto que llega a la meta. Los gritos que sobran pagan pesos.
+5. Con 0 gritos todavía se usan los cambios y el frijol de la suerte, y se canta. La partida se pierde cuando no queda canto ni jugada posible, o cuando el jugador termina la ronda sin llegar a la meta.
+6. Las cartas de poder se aplican de izquierda a derecha, en el orden en que están equipadas. El orden se cambia en la tienda.
+7. Resurtir renueva las 3 cartas de poder. Cuesta $2 y sube $1 con cada resurtido en la misma tienda. Una carta de poder se vende a la mitad de su precio.
+8. El servicio de tabla es uno de dos: «Cambio permanente» (eliges la celda y 1 de 3 cartas) o «Pulir» (+3 al valor de una celda).
+9. Las mejoras de patrón son Rayas (línea y diagonal), Cuadros (cuadrito y centro) y Orillas (cuatro esquinas y llena). Cada compra sube un nivel.
+10. Además de las 6 cartas de poder de ejemplo, el prototipo trae El Cotorro (+3 gritos al cantar), La Rana (+$1 por cada animal marcado), La Maceta (+1 de multiplicador que crece +1 por ronda ganada) y La Chalupa (el primer resurtido de cada tienda es gratis).
+11. Tres cartas tradicionales tienen nombre original: El Negrito es El Bailarín, El Apache es El Astrónomo y El Borracho es El Dormilón.
+
 ## 3. Arquitectura
 
 ### 3.1 Stack
@@ -68,7 +82,7 @@ Cartas de poder de ejemplo:
 ### 3.4 Cartas de poder
 
 1. Cada carta de poder es un objeto en `src/data/poderes.ts`.
-2. El objeto reacciona al juego con hooks: `alGritar`, `alMarcar`, `alCantar`, `modificarPuntos`, `alTerminarRonda` y `enTienda`.
+2. El objeto reacciona al juego con hooks: `alIniciarRonda`, `alGritar`, `alMarcar`, `alCantar`, `modificarPuntos`, `alTerminarRonda` y `enTienda`.
 3. Agregar una carta de poder es agregar un objeto. El motor no cambia.
 
 ### 3.5 Interfaz
@@ -76,6 +90,18 @@ Cartas de poder de ejemplo:
 1. Mobile-first: pantallas de 360 px de ancho, táctil y con botones grandes.
 2. Al cantar se ve el desglose del cálculo: fichas × multiplicador.
 3. La partida en curso se guarda en localStorage.
+
+### 3.6 Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Levanta el juego en la red local, para abrirlo desde el celular. |
+| `npm test` | Corre las pruebas de Vitest. |
+| `npm run typecheck` | Revisa los tipos con TypeScript. |
+| `npm run build` | Revisa los tipos y genera `dist/`. |
+| `npm run sim` | Corre el simulador. Acepta `partidas=N`, `semilla=N`, `estrategia=nombre`, `gritos=N`, `metas=a,b,…` y `json=archivo`. |
+
+El deploy a GitHub Pages corre con `.github/workflows/deploy.yml` en cada push a `main`.
 
 ## 4. Reglas de trabajo
 
